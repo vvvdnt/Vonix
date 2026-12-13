@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "sound-direction-radar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_left", "top": -110, "left": -40, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_center", "top": -110, "left": 30, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_right", "top": -110, "left": 100, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r_left", "top": -45, "left": -50, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_center", "top": -45, "left": 20, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_right", "top": -45, "left": 90, "attrs": { "value": "220" } },
+    { "type": "board-ssd1306", "id": "oled1", "top": 20, "left": 170, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-pushbutton", "id": "btn_left", "top": 10, "left": -170, "attrs": { "color": "red", "key": "1", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btn_center", "top": 80, "left": -170, "attrs": { "color": "yellow", "key": "2", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btn_right", "top": 150, "left": -170, "attrs": { "color": "green", "key": "3", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btn_noise", "top": 220, "left": -170, "attrs": { "color": "blue", "key": "4", "bounce": "0" } },
+    { "type": "wokwi-slide-potentiometer", "id": "pot_angle", "top": 155, "left": 170, "attrs": { "value": "512", "travelLength": "30" } },
+    { "type": "wokwi-slide-potentiometer", "id": "pot_noise", "top": 225, "left": 170, "attrs": { "value": "0", "travelLength": "30" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -95, "left": 195, "attrs": { "volume": "0.5", "mode": "smooth" } },
+    { "type": "wokwi-slide-switch", "id": "sw_smooth", "top": -70, "left": -170, "attrs": { "bounce": "0" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:12", "r_left:1", "red", [] ],
+    [ "r_left:2", "led_left:A", "red", [] ],
+    [ "esp:13", "r_center:1", "yellow", [] ],
+    [ "r_center:2", "led_center:A", "yellow", [] ],
+    [ "esp:14", "r_right:1", "green", [] ],
+    [ "r_right:2", "led_right:A", "green", [] ],
+    [ "led_left:C", "led_center:C", "black", [] ],
+    [ "led_center:C", "led_right:C", "black", [] ],
+    [ "led_right:C", "esp:GND.1", "black", [] ],
+
+    [ "oled1:VCC", "esp:3V3.1", "red", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [] ],
+    [ "oled1:SDA", "esp:8", "cyan", [] ],
+    [ "oled1:SCL", "esp:9", "purple", [] ],
+
+    [ "btn_left:1.r", "esp:15", "red", [] ],
+    [ "btn_center:1.r", "esp:16", "yellow", [] ],
+    [ "btn_right:1.r", "esp:17", "green", [] ],
+    [ "btn_noise:1.r", "esp:18", "blue", [] ],
+    [ "btn_left:2.r", "btn_center:2.r", "black", [] ],
+    [ "btn_center:2.r", "btn_right:2.r", "black", [] ],
+    [ "btn_right:2.r", "btn_noise:2.r", "black", [] ],
+    [ "btn_noise:2.r", "esp:GND.3", "black", [] ],
+
+    [ "pot_angle:VCC", "oled1:VCC", "red", [ "h-15", "v-160" ] ],
+    [ "pot_angle:GND", "oled1:GND", "black", [ "h15", "v-160" ] ],
+    [ "pot_angle:SIG", "esp:1", "orange", [] ],
+    [ "pot_noise:VCC", "pot_angle:VCC", "red", [] ],
+    [ "pot_noise:GND", "pot_angle:GND", "black", [] ],
+    [ "pot_noise:SIG", "esp:2", "magenta", [] ],
+
+    [ "bz1:1", "pot_noise:GND", "black", [] ],
+    [ "bz1:2", "esp:21", "gold", [] ],
+
+    [ "sw_smooth:2", "esp:10", "white", [] ],
+    [ "sw_smooth:3", "btn_noise:2.r", "black", [] ]
+  ],
+  "dependencies": {}
+}
