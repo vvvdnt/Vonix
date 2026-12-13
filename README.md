@@ -80,4 +80,4 @@ To run the simulator after building `esp32-s3-selftest`, open `esp32/` in VS Cod
 
 ## Attribution
 
-Built on top of the portable `sdl_core` TDOA direction engine (`src/`). The ESP32-S3 Wokwi hardware-in-the-loop bench (`diagram.json`), 180° OLED radar interface (`RadarUi.h`, `selftest_main.cpp`), buzzer/smoother controls, and ESP-IDF 5.x/6.x `driver/i2s_std.h` driver migration were developed in `esp32/`.
+Built on top of the portable `sdl_core` TDOA direction engine (`src/`) by [Sinxn-coder](https://github.com/Sinxn-coder/sound-direction). The ESP32-S3 Wokwi hardware-in-the-loop bench (`diagram.json`), 180° OLED radar interface (`RadarUi.h`, `selftest_main.cpp`), buzzer/smoother controls, and ESP-IDF 5.x/6.x `driver/i2s_std.h` driver migration were developed in `esp32/`.
