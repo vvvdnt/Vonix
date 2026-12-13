@@ -10,7 +10,9 @@ A single portable C++17 DSP core (`sdl_core`) powers both an **interactive Wokwi
 
 ## Demo
 
-<!-- Drag and drop your recorded Wokwi .mp4 clip here in the GitHub web editor -->
+
+https://github.com/user-attachments/assets/1d73b18b-e3c4-4964-98e5-7d96cc6e4b2f
+
 
 ---
 
